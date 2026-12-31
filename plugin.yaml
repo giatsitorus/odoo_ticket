@@ -1,0 +1,5 @@
+name: odoo_ticket
+version: 2.0.0
+description: WhatsApp group complaint intake into Odoo 17 Helpdesk (no agent, no tools)
+provides_hooks:
+  - pre_gateway_dispatch
