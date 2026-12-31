@@ -6,7 +6,7 @@ from pathlib import Path
 ENV_FILE = Path(__file__).with_name(".env")
 
 
-def _load_env():
+def load_env():
     if not ENV_FILE.exists():
         return {}
     pairs = (line.split("=", 1) for line in ENV_FILE.read_text(encoding="utf-8").splitlines()
@@ -28,7 +28,7 @@ def _transport(url, timeout):
 
 class OdooClient:
     def __init__(self):
-        cfg = {**os.environ, **_load_env()}
+        cfg = {**os.environ, **load_env()}
         keys = ("ODOO_URL", "ODOO_DB", "ODOO_USERNAME", "ODOO_API_KEY")
         missing = [k for k in keys if not cfg.get(k)]
         if missing:
